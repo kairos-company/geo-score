@@ -1,0 +1,42 @@
+<?php
+/**
+ * GEO Score criteria - source of truth
+ * 32 criteria across 7 families, 76 points total
+ */
+return [
+    'CR1' => ['family' => 'crawlability', 'name' => 'robots.txt present', 'points' => 2, 'scope' => 'sitewide'],
+    'CR2' => ['family' => 'crawlability', 'name' => 'Sitemap declared in robots.txt', 'points' => 2, 'scope' => 'sitewide'],
+    'CR3' => ['family' => 'crawlability', 'name' => 'llms.txt present and well-formed', 'points' => 3, 'scope' => 'sitewide'],
+    'CR4' => ['family' => 'bots', 'name' => 'GPTBot allowed', 'points' => 4, 'scope' => 'sitewide'],
+    'CR5' => ['family' => 'bots', 'name' => 'ClaudeBot allowed', 'points' => 4, 'scope' => 'sitewide'],
+    'CR6' => ['family' => 'bots', 'name' => 'PerplexityBot allowed', 'points' => 4, 'scope' => 'sitewide'],
+    'CR7' => ['family' => 'bots', 'name' => 'CCBot allowed', 'points' => 2, 'scope' => 'sitewide'],
+    'CR8' => ['family' => 'bots', 'name' => 'Google-Extended allowed', 'points' => 2, 'scope' => 'sitewide'],
+    'CR9' => ['family' => 'bots', 'name' => 'No noai in X-Robots-Tag', 'points' => 2, 'scope' => 'sitewide'],
+    'A1'  => ['family' => 'infra', 'name' => 'TTFB < 600ms', 'points' => 3, 'scope' => 'sitewide'],
+    'A2'  => ['family' => 'infra', 'name' => 'Compression (gzip/brotli)', 'points' => 2, 'scope' => 'sitewide'],
+    'A3'  => ['family' => 'infra', 'name' => 'HTTPS valid', 'points' => 2, 'scope' => 'sitewide'],
+    'A4'  => ['family' => 'infra', 'name' => 'HTTP/2 or HTTP/3', 'points' => 2, 'scope' => 'sitewide'],
+    'A5'  => ['family' => 'infra', 'name' => 'Security headers (HSTS/CSP)', 'points' => 1, 'scope' => 'sitewide'],
+    'C1'  => ['family' => 'html', 'name' => 'Single H1 tag', 'points' => 2, 'scope' => 'per-page'],
+    'C2'  => ['family' => 'html', 'name' => 'Heading hierarchy (no skips)', 'points' => 2, 'scope' => 'per-page'],
+    'C3'  => ['family' => 'html', 'name' => 'Semantic HTML5 tags', 'points' => 1, 'scope' => 'per-page'],
+    'C4'  => ['family' => 'html', 'name' => 'Image alt text >= 90%', 'points' => 1, 'scope' => 'per-page'],
+    'C5'  => ['family' => 'html', 'name' => 'Descriptive link text', 'points' => 1, 'scope' => 'per-page'],
+    'C6'  => ['family' => 'html', 'name' => 'Structured lists', 'points' => 1, 'scope' => 'per-page'],
+    'D1'  => ['family' => 'jsonld', 'name' => 'JSON-LD with @graph', 'points' => 4, 'scope' => 'per-page'],
+    'D2'  => ['family' => 'jsonld', 'name' => 'knowsAbout property', 'points' => 3, 'scope' => 'per-page'],
+    'D3'  => ['family' => 'jsonld', 'name' => 'sameAs Wikidata link', 'points' => 3, 'scope' => 'per-page'],
+    'D4'  => ['family' => 'jsonld', 'name' => 'isBasedOn property', 'points' => 3, 'scope' => 'per-page'],
+    'D5'  => ['family' => 'jsonld', 'name' => 'citation property', 'points' => 2, 'scope' => 'per-page'],
+    'D6'  => ['family' => 'jsonld', 'name' => 'speakable markup', 'points' => 2, 'scope' => 'per-page'],
+    'D7'  => ['family' => 'jsonld', 'name' => 'Person with memberOf', 'points' => 2, 'scope' => 'per-page'],
+    'D8'  => ['family' => 'jsonld', 'name' => 'Person schema + visible byline', 'points' => 2, 'scope' => 'per-page'],
+    'D9'  => ['family' => 'jsonld', 'name' => 'dateModified < 12 months', 'points' => 2, 'scope' => 'per-page'],
+    'D10' => ['family' => 'jsonld', 'name' => 'Valid JSON-LD syntax', 'points' => 2, 'scope' => 'per-page'],
+    'E1'  => ['family' => 'semantic', 'name' => 'Citations / blockquote', 'points' => 3, 'scope' => 'per-page'],
+    'E2'  => ['family' => 'semantic', 'name' => 'Statistical density >= 1/200 words', 'points' => 2, 'scope' => 'per-page'],
+    'E3'  => ['family' => 'semantic', 'name' => 'FAQPage schema', 'points' => 1, 'scope' => 'per-page'],
+    'G1'  => ['family' => 'geo', 'name' => 'Extended llms.txt (## sections)', 'points' => 1, 'scope' => 'sitewide'],
+    'G2'  => ['family' => 'geo', 'name' => 'LLMs.txt referenced in robots.txt', 'points' => 1, 'scope' => 'sitewide'],
+];
