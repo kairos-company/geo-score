@@ -4,9 +4,66 @@
 
 32 criteria across 7 families measure how discoverable, parseable, and citable your site is by ChatGPT, Claude, Gemini, and Perplexity.
 
-![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
-![License MIT](https://img.shields.io/badge/License-MIT-green)
-![32 Criteria](https://img.shields.io/badge/Criteria-32-blue)
+[![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/releases/8_1_0.php)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Criteria](https://img.shields.io/badge/Criteria-32-blue)](#the-32-criteria)
+[![GitHub Stars](https://img.shields.io/github/stars/kairos-company/geo-score?style=flat&color=yellow)](https://github.com/kairos-company/geo-score/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/kairos-company/geo-score?style=flat&color=blue)](https://github.com/kairos-company/geo-score/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/kairos-company/geo-score)](https://github.com/kairos-company/geo-score/commits/main)
+[![Issues](https://img.shields.io/github/issues/kairos-company/geo-score)](https://github.com/kairos-company/geo-score/issues)
+
+---
+
+## Sample output
+
+```text
+$ php geo-score.php https://example.com
+
+  GEO Score: 93/100
+  Domain:   example.com
+  Duration: 132ms
+
+  Crawlability          7/7   ████████████████████ 100%
+  Bot Access           18/18  ████████████████████ 100%
+  Infrastructure       10/10  ████████████████████ 100%
+  HTML Structure        8/8   ████████████████████ 100%
+  JSON-LD              22/25  ██████████████████░░  88%
+  Semantic              4/6   █████████████░░░░░░░  67%
+  GEO Signals           2/2   ████████████████████ 100%
+
+  ✓ CR1  2/2  robots.txt present
+  ✓ CR2  2/2  Sitemap declared
+  ✓ CR3  3/3  llms.txt present
+  ✓ CR4  4/4  GPTBot allowed
+  ✓ CR5  4/4  ClaudeBot allowed
+  ...
+  ✗ D3   0/3  sameAs Wikidata
+              → No sameAs link to Wikidata. Linking to your Wikidata
+                entity helps LLMs disambiguate your organization.
+  ...
+  ✗ E2   0/2  Statistical density
+              → Low density of statistics. Adding numbers, percentages,
+                and data points makes your content more citable by LLMs.
+```
+
+Run it on your own site in a single command — see [Quick Start](#quick-start).
+
+---
+
+## Table of Contents
+
+- [What is GEO?](#what-is-geo)
+- [Quick Start](#quick-start)
+- [Requirements](#requirements)
+- [The 32 Criteria](#the-32-criteria)
+- [Scoring](#scoring)
+- [What We Deliberately Excluded](#what-we-deliberately-excluded)
+- [What We Don't Know Yet](#what-we-dont-know-yet)
+- [Use as a Library](#use-as-a-library)
+- [Online Version](#online-version)
+- [References](#references)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -46,6 +103,17 @@ php geo-score.php https://example.com --lang=fr
 ## The 32 Criteria
 
 GEO Score evaluates 32 criteria organized into 7 families. Each criterion has a point value reflecting its relative importance for AI discoverability.
+
+```mermaid
+pie title 76 points distributed across 7 families
+    "JSON-LD" : 25
+    "Bot Access" : 18
+    "Infrastructure" : 10
+    "HTML Structure" : 8
+    "Crawlability" : 7
+    "Semantic Signals" : 6
+    "GEO Signals" : 2
+```
 
 ### Crawlability (7 pts) -- Can AI crawlers find your content?
 
