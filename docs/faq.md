@@ -110,7 +110,20 @@ For automated monitoring, [Daily Assistant](https://kairos-platform.com/daily-as
 
 No. GEO Score runs entirely on your machine. It fetches the target URL (just like a browser would) and analyzes the response locally. No data is sent to any server. No analytics, no tracking, no telemetry.
 
-The online version at kairos-platform.com processes the scan server-side but does not store results or URLs beyond the session.
+The online version at kairos-platform.com processes the scan server-side and caches the result per domain for 30 minutes (a "Re-scan now" button forces a fresh fetch within that window). No personal data is collected; only the URL, score, and per-check results are stored to power the cache.
+
+---
+
+### Does GEO Score read all `<script type="application/ld+json">` blocks, or only the first one?
+
+All of them. The auditor iterates through every `<script type="application/ld+json">` element in the page, parses each one, and runs every JSON-LD check (D1--D10, E3) recursively across the full set. Properties nested inside `@graph` arrays, `mainEntity`, or any other depth are also detected.
+
+If a JSON-LD criterion is reported as missing while you can see the property in `view-source:`, the most common causes are:
+
+1. **The block fails JSON parsing.** A trailing comma, an unescaped quote, or a stray comment will cause `json_decode` to skip the entire block. Validate each block with `php -r "json_decode(file_get_contents('block.json'), true); echo json_last_error_msg();"` or any online JSON validator.
+2. **The property is rendered client-side.** GEO Score uses cURL, not a headless browser. JSON-LD injected by JavaScript after page load is invisible to the auditor (and to most LLM crawlers). Render it server-side or use SSR.
+3. **The page exceeds 2 MB.** HTML is truncated at 2 MB to prevent OOM; JSON-LD past that point is dropped. This is rare but possible on heavy pages with inlined CSS/JS.
+4. **You're hitting a cached result on the online tool.** See the previous question for cache behavior.
 
 ---
 
